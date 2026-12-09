@@ -23,6 +23,17 @@ namespace GymManagementSystem.Repositoriers
         {
             return await _dbcontext.Plans.FindAsync( [id], ct);
         }
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            try
+            {
 
+             return await _dbcontext.SaveChangesAsync(ct);
+            }catch(DbUpdateConcurrencyException ex)
+            {
+                Console.WriteLine($"Concurrency Exception: {ex.Message}");
+                return 0;
+            }
+        }
     }
 }

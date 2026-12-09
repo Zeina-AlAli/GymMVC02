@@ -21,7 +21,7 @@ namespace GymManagementSystem.Configurations
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Configure Relationship with Plan
-            builder.HasOne(Ms => Ms.PLan)
+            builder.HasOne(Ms => Ms.Plan)
                 .WithMany(P => P.PlanMembers)
                 .HasForeignKey(k => k.MemberId)
                 .OnDelete(DeleteBehavior.Restrict);

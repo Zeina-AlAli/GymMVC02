@@ -13,10 +13,10 @@ namespace GymManagementSystem.Repositoriers
         {
             _Dbcontext = dbcontext;
         }
-        
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)
+
+        public Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)
         {
-            return await _Dbcontext.MemberShips.AnyAsync(predicate, ct);
+            return _Dbcontext.MemberShips.AnyAsync(predicate, ct);
         }
     }
 }
