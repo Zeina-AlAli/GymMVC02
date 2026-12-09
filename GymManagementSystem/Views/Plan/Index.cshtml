@@ -1,10 +1,33 @@
 ﻿
-
-@model IEnumerable<Plan>
+@model IEnumerable<PlanViewModel>
 
 @{
     ViewData["Title"] = "Plans ";
 }
+
+@if (TempData["ErrorMessage"] != null|| TempData["SuccessMessage"] != null)
+{
+    <div class="toasts" role="status" aria-live="polite">
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+
+        }
+
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+
+        }
+        
+    </div>
+}
+
+
+
+
 <div class="page-head">
     <div>
         <h1 class="page-title">Plans</h1>
@@ -36,7 +59,7 @@ else
             <div class="card-r plan-card @(plan.IsActive ? "" : "inactive")">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 
-                    <h2 class="plan-name">@plan.Name Plan</h2>
+                    <h2 class="plan-name">@plan.Name </h2>
                     @if (plan.IsActive)
                     {
                         <span class="badge-r badge-ok">Active</span>

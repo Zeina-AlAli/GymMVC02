@@ -92,7 +92,7 @@ namespace GymManagementSystem.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Members", t =>
+                    b.ToTable("Members", null, t =>
                         {
                             t.HasCheckConstraint("CHK_EmailFormat", "Email LIKE '_%@_%._%'");
 
@@ -132,7 +132,7 @@ namespace GymManagementSystem.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.ToTable("MemberShips");
+                    b.ToTable("MemberShips", (string)null);
                 });
 
             modelBuilder.Entity("GymManagementSystem.Entities.Plan", b =>
@@ -171,7 +171,7 @@ namespace GymManagementSystem.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans", t =>
+                    b.ToTable("Plans", null, t =>
                         {
                             t.HasCheckConstraint("DurationDays_CHK", "DurationDays BETWEEN 1 AND 365");
                         });
@@ -213,7 +213,7 @@ namespace GymManagementSystem.Migrations
 
                     b.HasIndex("TrainerId");
 
-                    b.ToTable("Sessions", t =>
+                    b.ToTable("Sessions", null, t =>
                         {
                             t.HasCheckConstraint("CHK_EndDate", "EndDate > StartDate");
 
@@ -293,7 +293,7 @@ namespace GymManagementSystem.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Trainers", t =>
+                    b.ToTable("Trainers", null, t =>
                         {
                             t.HasCheckConstraint("CHK_EmailFormat", "Email LIKE '_%@_%._%'")
                                 .HasName("CHK_EmailFormat1");
